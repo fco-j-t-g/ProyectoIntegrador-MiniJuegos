@@ -1,0 +1,45 @@
+{% extends "layouts/dashboard.html" %}
+
+{% block title %}
+    Mis Juegos
+{% endblock %}
+
+{% block dashboard_content %}
+
+<h1>Mis Juegos</h1>
+
+<a href="{% url 'crear_juego' %}">
+    Crear nuevo juego
+</a>
+
+<hr>
+
+{% for juego in juegos %}
+
+    {% include "components/game_card.html" %}
+
+    <p>
+
+        <a href="{% url 'editar_juego' juego.id %}">
+            Editar
+        </a>
+
+        |
+
+        <a href="{% url 'eliminar_juego' juego.id %}">
+            Eliminar
+        </a>
+
+    </p>
+
+    <hr>
+
+{% empty %}
+
+    <p>
+        No has publicado juegos.
+    </p>
+
+{% endfor %}
+
+{% endblock %}

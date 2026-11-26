@@ -1,0 +1,51 @@
+{% extends "layouts/dashboard.html" %}
+
+{% block title %}
+    Historial
+{% endblock %}
+
+{% block dashboard_content %}
+
+<h1>Historial de Partidas</h1>
+
+{% for partida in partidas %}
+
+    <article>
+
+        <h3>
+            {{ partida.juego.titulo }}
+        </h3>
+
+        <p>
+            Puntuación:
+            {{ partida.puntuacion }}
+        </p>
+
+        <p>
+            Progreso:
+            {{ partida.progreso }}%
+        </p>
+
+        <p>
+            Tiempo jugado:
+            {{ partida.tiempo_jugado }}
+            minutos
+        </p>
+
+        <p>
+            {{ partida.fecha }}
+        </p>
+
+    </article>
+
+    <hr>
+
+{% empty %}
+
+    <p>
+        No hay partidas registradas.
+    </p>
+
+{% endfor %}
+
+{% endblock %}

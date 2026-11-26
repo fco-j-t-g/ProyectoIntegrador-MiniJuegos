@@ -1,0 +1,23 @@
+{% extends "layouts/dashboard.html" %}
+
+{% block title %}
+    Cuenta
+{% endblock %}
+
+{% block dashboard_content %}
+
+<h1>Información de la cuenta</h1>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">
+        Guardar cambios
+    </button>
+
+</form>
+
+{% endblock %}

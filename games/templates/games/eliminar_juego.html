@@ -1,0 +1,33 @@
+{% extends "layouts/dashboard.html" %}
+
+{% block title %}
+    Eliminar Juego
+{% endblock %}
+
+{% block dashboard_content %}
+
+<h1>Eliminar Juego</h1>
+
+<p>
+
+    ¿Deseas eliminar el juego
+
+    <strong>
+        {{ juego.titulo }}
+    </strong>
+
+    ?
+
+</p>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    <button type="submit">
+        Confirmar eliminación
+    </button>
+
+</form>
+
+{% endblock %}

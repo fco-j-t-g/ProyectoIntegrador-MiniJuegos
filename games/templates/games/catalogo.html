@@ -1,0 +1,37 @@
+{% extends "layouts/public.html" %}
+
+{% block title %}
+    Catálogo de Juegos
+{% endblock %}
+
+{% block public_content %}
+
+<h1>Catálogo de Juegos</h1>
+
+{% if user.is_authenticated %}
+
+    <a href="{% url 'crear_juego' %}">
+        Crear juego
+    </a>
+
+{% endif %}
+
+<hr>
+
+<div class="games-grid">
+
+    {% for juego in juegos %}
+
+        {% include "components/game_card.html" %}
+
+    {% empty %}
+
+        <p>
+            No hay juegos registrados.
+        </p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

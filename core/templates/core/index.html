@@ -1,0 +1,35 @@
+{% extends "layouts/public.html" %}
+
+{% block title %}
+    Inicio
+{% endblock %}
+
+{% block public_content %}
+
+<h1>
+    Bienvenido a MiniJuegos
+</h1>
+
+<p>
+    Explora, comparte y descubre nuevos juegos.
+</p>
+
+<hr>
+
+<h2>
+    Juegos destacados
+</h2>
+
+{% for juego in juegos %}
+
+    {% include "components/game_card.html" %}
+
+{% empty %}
+
+    <p>
+        No hay juegos destacados.
+    </p>
+
+{% endfor %}
+
+{% endblock %}

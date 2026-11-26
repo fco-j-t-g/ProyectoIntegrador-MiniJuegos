@@ -1,0 +1,18 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+
+<div class="dashboard-layout">
+
+    {% include "components/sidebar.html" %}
+
+    <section class="dashboard-content">
+
+        {% block dashboard_content %}
+        {% endblock %}
+
+    </section>
+
+</div>
+
+{% endblock %}

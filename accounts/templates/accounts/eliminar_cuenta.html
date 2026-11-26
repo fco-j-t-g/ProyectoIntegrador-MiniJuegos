@@ -1,0 +1,25 @@
+{% extends "layouts/dashboard.html" %}
+
+{% block title %}
+    Eliminar cuenta
+{% endblock %}
+
+{% block dashboard_content %}
+
+<h1>Eliminar cuenta</h1>
+
+<p>
+    Esta acción eliminará permanentemente tu cuenta.
+</p>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    <button type="submit">
+        Eliminar cuenta
+    </button>
+
+</form>
+
+{% endblock %}

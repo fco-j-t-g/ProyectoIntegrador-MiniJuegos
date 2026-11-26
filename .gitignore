@@ -1,0 +1,26 @@
+# Entornos virtuales
+miSitio/
+venv/
+env/
+
+# Base de datos
+db.sqlite3
+
+# Archivos generados por usuarios
+media/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Variables de entorno
+.env
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+
+# Archivos estáticos recolectados
+staticfiles/

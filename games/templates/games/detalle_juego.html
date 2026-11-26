@@ -1,0 +1,78 @@
+{% extends "layouts/public.html" %}
+
+{% block title %}
+    {{ juego.titulo }}
+{% endblock %}
+
+{% block public_content %}
+
+<h1>{{ juego.titulo }}</h1>
+
+<p>
+    Autor:
+    {{ juego.autor.username }}
+</p>
+
+<p>
+    Género:
+    {{ juego.get_genero_display }}
+</p>
+
+<p>
+    {{ juego.descripcion }}
+</p>
+
+{% if juego.imagen %}
+
+    <img
+        src="{{ juego.imagen.url }}"
+        alt="{{ juego.titulo }}"
+        width="400"
+    >
+
+{% endif %}
+
+{% if juego.url_video %}
+    <a href="{{ juego.url_video }}">
+        Ver video
+    </a>
+{% endif %}
+
+{% if juego.url_descarga %}
+    <a href="{{ juego.url_descarga }}">
+        Descargar juego
+    </a>
+{% endif %}
+<hr>
+
+<h2>Comentarios</h2>
+
+{% for comentario in comentarios %}
+
+    <article>
+
+        <strong>
+            {{ comentario.autor.username }}
+        </strong>
+
+        <p>
+            {{ comentario.contenido }}
+        </p>
+
+        <small>
+            {{ comentario.fecha }}
+        </small>
+
+    </article>
+
+    <hr>
+
+{% empty %}
+
+    <p>
+        No hay comentarios todavía.
+    </p>
+
+{% endfor %}
+
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "layouts/dashboard.html" %}
+
+{% block title %}
+    Editar Juego
+{% endblock %}
+
+{% block dashboard_content %}
+
+<h1>Editar Juego</h1>
+
+<form
+    method="post"
+    enctype="multipart/form-data"
+>
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">
+        Actualizar
+    </button>
+
+</form>
+
+{% endblock %}
