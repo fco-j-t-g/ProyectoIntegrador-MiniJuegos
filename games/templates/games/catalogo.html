@@ -8,6 +8,24 @@
 
 <h1>Catálogo de Juegos</h1>
 
+<form
+    method="get"
+    class="search-form"
+>
+
+    <input
+        type="text"
+        name="q"
+        value="{{ busqueda }}"
+        placeholder="Buscar juegos..."
+    >
+
+    <button type="submit">
+        Buscar
+    </button>
+
+</form>
+
 {% if user.is_authenticated %}
 
     <a href="{% url 'crear_juego' %}">

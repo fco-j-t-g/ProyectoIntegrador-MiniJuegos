@@ -1,0 +1,36 @@
+.auth-container{
+    min-height:80vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.auth-card{
+    width:100%;
+    max-width:500px;
+
+    background:var(--panel);
+
+    padding:2rem;
+
+    border-radius:18px;
+}
+
+.auth-card input{
+
+    width:100%;
+
+    padding:1rem;
+
+    margin-top:.5rem;
+
+    margin-bottom:1rem;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#333;
+
+    color:white;
+}

@@ -5,30 +5,46 @@
         <img
             src="{{ juego.imagen.url }}"
             alt="{{ juego.titulo }}"
-            width="250"
+            class="game-card-image"
         >
 
     {% endif %}
 
-    <h3>
-        {{ juego.titulo }}
-    </h3>
+    <div class="game-card-content">
 
-    <p>
-        {{ juego.get_genero_display }}
-    </p>
+        <span class="game-genre">
 
-    <p>
-        Autor:
-        {{ juego.autor.username }}
-    </p>
+            {{ juego.get_genero_display }}
 
-    <p>
-        {{ juego.descripcion|truncatechars:120 }}
-    </p>
+        </span>
 
-    <a href="{% url 'detalle_juego' juego.id %}">
-        Ver juego
-    </a>
+        <h3>
+
+            {{ juego.titulo }}
+
+        </h3>
+
+        <p class="game-description">
+
+            {{ juego.descripcion|truncatechars:100 }}
+
+        </p>
+
+        <small>
+
+            Por {{ juego.autor.username }}
+
+        </small>
+
+        <br><br>
+
+        <a
+            href="{% url 'detalle_juego' juego.id %}"
+            class="btn-primary"
+        >
+            Ver Juego
+        </a>
+
+    </div>
 
 </article>

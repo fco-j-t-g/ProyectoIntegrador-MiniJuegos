@@ -1,35 +1,126 @@
 {% extends "layouts/public.html" %}
 
-{% block title %}
-    Inicio
-{% endblock %}
-
 {% block public_content %}
 
-<h1>
-    Bienvenido a MiniJuegos
-</h1>
+<section class="hero">
 
-<p>
-    Explora, comparte y descubre nuevos juegos.
-</p>
+    <div class="hero-content">
 
-<hr>
+        <h1>MiniJuegos</h1>
 
-<h2>
-    Juegos destacados
-</h2>
+        <p>
+            Descubre, comparte y publica videojuegos
+            desarrollados por estudiantes y creadores independientes.
+        </p>
 
-{% for juego in juegos %}
+        <div class="hero-buttons">
 
-    {% include "components/game_card.html" %}
+            <a
+                href="{% url 'catalogo' %}"
+                class="btn-primary"
+            >
+                Explorar Juegos
+            </a>
 
-{% empty %}
+            {% if user.is_authenticated %}
 
-    <p>
-        No hay juegos destacados.
-    </p>
+                <a
+                    href="{% url 'crear_juego' %}"
+                    class="btn-secondary"
+                >
+                    Publicar Juego
+                </a>
 
-{% endfor %}
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <h2>
+        Juegos Destacados
+    </h2>
+
+    <div class="games-grid">
+
+        {% for juego in juegos %}
+
+            {% include "components/game_card.html" %}
+
+        {% empty %}
+
+            <p>
+                No hay juegos destacados.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<section class="stats-section">
+
+    <div class="stat-card">
+
+        <h3>{{ total_juegos }}</h3>
+
+        <p>Juegos</p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h3>{{ total_partidas }}</h3>
+
+        <p>Partidas</p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h3>{{ total_usuarios }}</h3>
+
+        <p>Usuarios</p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h3>{{ total_comentarios }}</h3>
+
+        <p>Comentarios</p>
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <h2>
+        Últimos Publicados
+    </h2>
+
+    <div class="games-grid">
+
+        {% for juego in recientes %}
+
+            {% include "components/game_card.html" %}
+
+        {% empty %}
+
+            <p>
+                No hay juegos recientes.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
 
 {% endblock %}

@@ -6,73 +6,165 @@
 
 {% block public_content %}
 
-<h1>{{ juego.titulo }}</h1>
+<section class="detalle-layout">
 
-<p>
-    Autor:
-    {{ juego.autor.username }}
-</p>
+    <div class="detalle-portada">
 
-<p>
-    Género:
-    {{ juego.get_genero_display }}
-</p>
+        {% if juego.imagen %}
 
-<p>
-    {{ juego.descripcion }}
-</p>
+            <img
+                src="{{ juego.imagen.url }}"
+                alt="{{ juego.titulo }}"
+                class="detalle-imagen"
+            >
 
-{% if juego.imagen %}
+        {% endif %}
 
-    <img
-        src="{{ juego.imagen.url }}"
-        alt="{{ juego.titulo }}"
-        width="400"
-    >
+    </div>
 
-{% endif %}
+    <div class="detalle-info">
 
-{% if juego.url_video %}
-    <a href="{{ juego.url_video }}">
-        Ver video
-    </a>
-{% endif %}
+        <span class="game-genre">
 
-{% if juego.url_descarga %}
-    <a href="{{ juego.url_descarga }}">
-        Descargar juego
-    </a>
-{% endif %}
-<hr>
+            {{ juego.get_genero_display }}
 
-<h2>Comentarios</h2>
+        </span>
 
-{% for comentario in comentarios %}
+        <h1>
+            {{ juego.titulo }}
+        </h1>
 
-    <article>
+        <p class="detalle-autor">
 
-        <strong>
-            {{ comentario.autor.username }}
-        </strong>
+            Por <strong>{{ juego.autor.username }}</strong>
 
-        <p>
-            {{ comentario.contenido }}
         </p>
 
-        <small>
-            {{ comentario.fecha }}
-        </small>
+        <p class="detalle-descripcion">
 
-    </article>
+            {{ juego.descripcion }}
 
-    <hr>
+        </p>
 
-{% empty %}
+        <div class="detalle-meta">
 
-    <p>
-        No hay comentarios todavía.
-    </p>
+            <p>
+                📅 Publicado:
+                {{ juego.fecha_creacion|date:"d/m/Y" }}
+            </p>
 
-{% endfor %}
+            <p>
+                🔄 Actualizado:
+                {{ juego.fecha_actualizacion|date:"d/m/Y" }}
+            </p>
+
+        </div>
+
+        <div class="detalle-botones">
+
+            {% if juego.url_juego %}
+
+            <a
+                href="{% url 'jugar' juego.id %}"
+                class="btn-primary"
+            >
+                ▶ Jugar
+            </a>
+
+            {% endif %}
+
+            {% if juego.url_video %}
+
+                <a
+                    href="{{ juego.url_video }}"
+                    target="_blank"
+                    class="btn-secondary"
+                >
+                    Ver Trailer
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+<hr>
+
+<section class="comentarios-section">
+
+    <h2>
+        Comentarios
+    </h2>
+
+    {% if user.is_authenticated %}
+
+        <form method="post" class="comentario-form">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button
+                type="submit"
+                class="btn-primary"
+            >
+                Publicar comentario
+            </button>
+
+        </form>
+
+    {% endif %}
+
+    <div class="comentarios-list">
+
+        {% for comentario in comentarios %}
+
+            <div class="comentario">
+
+                <div class="comentario-avatar">
+
+                    {% if comentario.autor.profile.avatar %}
+
+                        <img
+                            src="{{ comentario.autor.profile.avatar.url }}"
+                            alt="{{ comentario.autor.username }}"
+                        >
+
+                    {% endif %}
+
+                </div>
+
+                <div class="comentario-contenido">
+
+                    <strong>
+                        {{ comentario.autor.username }}
+                    </strong>
+
+                    <small>
+                        {{ comentario.fecha|date:"d/m/Y H:i" }}
+                    </small>
+
+                    <p>
+                        {{ comentario.contenido }}
+                    </p>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <p>
+                Aún no hay comentarios.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
 
 {% endblock %}

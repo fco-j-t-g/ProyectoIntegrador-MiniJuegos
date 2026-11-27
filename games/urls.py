@@ -9,6 +9,7 @@ urlpatterns = [
     path("crear/", views.crear_juego, name="crear_juego"),
     path("mis-juegos/", views.mis_juegos, name="mis_juegos"),
     path("historial/", views.historial, name="historial"),
+    path("<int:juego_id>/jugar/", views.jugar, name="jugar"),
     path("<int:juego_id>/editar/", views.editar_juego, name="editar_juego"),
     path("<int:juego_id>/eliminar/", views.eliminar_juego, name="eliminar_juego"),
 ]

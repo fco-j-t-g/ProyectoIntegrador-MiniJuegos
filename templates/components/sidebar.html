@@ -1,43 +1,37 @@
-<aside>
+<aside class="sidebar">
 
-    <ul>
+    <div class="sidebar-header">
 
-        <li>
-            <a href="{% url 'perfil' %}">
-                Perfil
-            </a>
-        </li>
+        <h3>Panel de Usuario</h3>
 
-        <li>
-            <a href="{% url 'cuenta' %}">
-                Cuenta
-            </a>
-        </li>
+    </div>
 
-        <li>
-            <a href="{% url 'mis_juegos' %}">
-                Mis Juegos
-            </a>
-        </li>
+    <div class="sidebar-links">
 
-        <li>
-            <a href="{% url 'historial' %}">
-                Historial
-            </a>
-        </li>
+        <a href="{% url 'perfil' %}">
+            👤 Perfil
+        </a>
 
-        <li>
-            <a href="{% url 'cambiar_password' %}">
-                Contraseña
-            </a>
-        </li>
+        <a href="{% url 'cuenta' %}">
+            ⚙️ Cuenta
+        </a>
 
-        <li>
-            <a href="{% url 'eliminar_cuenta' %}">
-                Eliminar cuenta
-            </a>
-        </li>
+        <a href="{% url 'mis_juegos' %}">
+            🎮 Mis Juegos
+        </a>
 
-    </ul>
+        <a href="{% url 'historial' %}">
+            📈 Historial
+        </a>
+
+        <a href="{% url 'cambiar_password' %}">
+            🔒 Contraseña
+        </a>
+
+        <a href="{% url 'eliminar_cuenta' %}">
+            🗑 Eliminar Cuenta
+        </a>
+
+    </div>
 
 </aside>

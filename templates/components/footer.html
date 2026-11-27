@@ -1,7 +1,38 @@
-<footer>
+<footer class="footer">
 
-    <p>
-        MiniJuegos © 2026
-    </p>
+    <div>
+
+        <h3>MiniJuegos</h3>
+
+        <p>
+            Plataforma para compartir videojuegos
+            desarrollados por estudiantes.
+        </p>
+
+    </div>
+
+    <div>
+
+        <a href="{% url 'inicio' %}">
+            Inicio
+        </a>
+
+        <a href="{% url 'catalogo' %}">
+            Juegos
+        </a>
+
+        <a href="{% url 'nosotros' %}">
+            Nosotros
+        </a>
+
+    </div>
+
+    <div>
+
+        <p>
+            © 2026 MiniJuegos
+        </p>
+
+    </div>
 
 </footer>

@@ -1,0 +1,14 @@
+{% extends "layouts/public.html" %}
+
+{% block public_content %}
+
+<h1>
+    {{ juego.titulo }}
+</h1>
+
+<iframe
+    src="{{ juego.url_juego }}"
+    class="game-frame"
+></iframe>
+
+{% endblock %}

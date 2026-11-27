@@ -7,8 +7,15 @@ from .forms import (JuegoForm, ComentarioForm)
 
 # Create your views here.
 def catalogo(request):
-    juegos = Juego.objects.order_by("-fecha_creacion")
-    return render(request, "games/catalogo.html", {"juegos": juegos})
+    busqueda = request.GET.get("q", "")
+    juegos = Juego.objects.all()
+    if busqueda:
+        juegos = juegos.filter(titulo__icontains=busqueda)
+    return render(request, "games/catalogo.html", {"juegos": juegos, "busqueda": busqueda, })
+
+def jugar(request, juego_id):
+    juego = get_object_or_404(Juego, id=juego_id)
+    return render(request, "games/jugar.html", {"juego": juego})
 
 def detalle_juego(request, juego_id):
     juego = get_object_or_404(Juego, id=juego_id)
