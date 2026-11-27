@@ -3,7 +3,7 @@
     {% if juego.imagen %}
 
         <img
-            src="{{ juego.imagen.url }}"
+            src="{{ juego.get_imagen_url }}"
             alt="{{ juego.titulo }}"
             class="game-card-image"
         >

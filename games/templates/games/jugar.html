@@ -1,14 +1,46 @@
 {% extends "layouts/public.html" %}
 
+{% block title %}
+    {{ juego.titulo }}
+{% endblock %}
+
 {% block public_content %}
 
-<h1>
-    {{ juego.titulo }}
-</h1>
+<section class="play-header">
 
-<iframe
-    src="{{ juego.url_juego }}"
-    class="game-frame"
-></iframe>
+    <h1>
+        {{ juego.titulo }}
+    </h1>
+
+    <p>
+        Por {{ juego.autor.username }}
+    </p>
+
+</section>
+
+{% if juego.url_juego %}
+
+    <section class="game-player">
+
+        <iframe
+            src="{{ juego.url_juego }}"
+            class="game-frame"
+            allowfullscreen
+        >
+        </iframe>
+
+    </section>
+
+{% else %}
+
+    <section class="game-player">
+
+        <p>
+            Este juego aún no tiene una URL de juego configurada.
+        </p>
+
+    </section>
+
+{% endif %}
 
 {% endblock %}

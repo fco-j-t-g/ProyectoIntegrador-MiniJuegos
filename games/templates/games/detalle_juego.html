@@ -13,7 +13,7 @@
         {% if juego.imagen %}
 
             <img
-                src="{{ juego.imagen.url }}"
+                src="{{ juego.get_imagen_url }}"
                 alt="{{ juego.titulo }}"
                 class="detalle-imagen"
             >
@@ -91,8 +91,6 @@
 
 </section>
 
-<hr>
-
 <section class="comentarios-section">
 
     <h2>
@@ -101,7 +99,10 @@
 
     {% if user.is_authenticated %}
 
-        <form method="post" class="comentario-form">
+        <form
+            method="post"
+            class="comentario-form"
+        >
 
             {% csrf_token %}
 
@@ -116,55 +117,44 @@
 
         </form>
 
+    {% else %}
+
+        <p>
+
+            Debes iniciar sesión para comentar.
+
+        </p>
+
     {% endif %}
 
     <div class="comentarios-list">
-
-        {% for comentario in comentarios %}
-
-            <div class="comentario">
-
-                <div class="comentario-avatar">
-
-                    {% if comentario.autor.profile.avatar %}
-
-                        <img
-                            src="{{ comentario.autor.profile.avatar.url }}"
-                            alt="{{ comentario.autor.username }}"
-                        >
-
-                    {% endif %}
-
-                </div>
-
-                <div class="comentario-contenido">
-
-                    <strong>
-                        {{ comentario.autor.username }}
-                    </strong>
-
-                    <small>
-                        {{ comentario.fecha|date:"d/m/Y H:i" }}
-                    </small>
-
-                    <p>
-                        {{ comentario.contenido }}
-                    </p>
-
-                </div>
-
+    {% for comentario in comentarios %}
+        <div class="comentario">
+            <div class="comentario-avatar">
+                {% if comentario.autor.profile.avatar %}
+                    <img
+                        src="{{ comentario.autor.profile.avatar.url }}"
+                        alt="{{ comentario.autor.username }}"
+                    >
+                {% endif %}
             </div>
-
-        {% empty %}
-
-            <p>
-                Aún no hay comentarios.
-            </p>
-
-        {% endfor %}
-
+            <div class="comentario-contenido">
+                <strong>
+                    {{ comentario.autor.username }}
+                </strong>
+                <small>
+                    {{ comentario.fecha|date:"d/m/Y H:i" }}
+                </small>
+                <p>
+                    {{ comentario.contenido }}
+                </p>
+            </div>
+        </div>
+    {% empty %}
+        <p>
+            Sé el primero en comentar este juego.
+        </p>
+    {% endfor %}
     </div>
-
-</section>
 
 {% endblock %}
